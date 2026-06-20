@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>Mama Kinclong — Professional Cleaning Solution</title>
+<meta name="description" content="Solusi sabun cair berkualitas tinggi untuk rumah tangga modern dan berbagai kebutuhan bisnis profesional.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+--primary:#0F172A;--secondary:#1E293B;--accent:#2563EB;
+--bg:#FFFFFF;--surface:#F8FAFC;--success:#10B981;--danger:#DC2626;
+--text-primary:#0F172A;--text-secondary:#64748B;--text-tertiary:#94A3B8;
+--radius:12px;--ease:cubic-bezier(.16,1,.3,1);
+--font:'Inter',system-ui,-apple-system,sans-serif;
+}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:var(--font);color:var(--text-primary);background:var(--bg);line-height:1.6;overflow-x:hidden}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#CBD5E1;border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:#94A3B8}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input,textarea,select{font-family:inherit}
+
+/* REVEAL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.revealed{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+.reveal-blur{opacity:0;filter:blur(10px);transform:translateY(20px);transition:opacity .8s var(--ease),filter .8s var(--ease),transform .8s var(--ease)}
+.reveal-blur.revealed{opacity:1;filter:blur(0);transform:translateY(0)}
+
+/* CONTAINER */
+.container{max-width:1240px;margin:0 auto;padding:0 40px}
+@media(max-width:768px){.container{padding:0 20px}}
+
+/* HEADER */
+.header{position:fixed;top:0;left:0;right:0;z-index:1000;transition:all .4s var(--ease);padding:20px 0}
+.header.scrolled{background:rgba(255,255,255,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,0,0,.06);padding:14px 0}
+.header-inner{display:flex;align-items:center;justify-content:space-between;max-width:1240px;margin:0 auto;padding:0 40px}
+@media(max-width:768px){.header-inner{padding:0 20px}}
+.logo{font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--primary);user-select:none;cursor:pointer}
+.logo span{color:var(--accent)}
+.nav{display:flex;align-items:center;gap:32px}
+.nav a{font-size:14px;font-weight:500;color:var(--text-secondary);transition:color .3s var(--ease);position:relative}
+.nav a:hover{color:var(--primary)}
+.nav a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1.5px;background:var(--accent);transition:width .3s var(--ease)}
+.nav a:hover::after{width:100%}
+.btn-partner{font-size:13px;font-weight:600;color:var(--bg);background:var(--primary);padding:10px 24px;border-radius:100px;transition:all .3s var(--ease);letter-spacing:-.01em}
+.btn-partner:hover{background:var(--secondary);transform:translateY(-1px);box-shadow:0 4px 20px rgba(15,23,42,.2)}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:8px;cursor:pointer}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--primary);transition:all .3s var(--ease);border-radius:1px}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(4px,5px)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(4px,-5px)}
+@media(max-width:900px){
+.hamburger{display:flex}
+.nav{position:fixed;top:0;right:-100%;width:100%;height:100vh;background:rgba(255,255,255,.98);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);flex-direction:column;justify-content:center;gap:28px;transition:right .5s var(--ease);z-index:999}
+.nav.open{right:0}
+.nav a{font-size:24px;font-weight:600;color:var(--primary)}
+.nav a::after{bottom:-2px;height:2px}
+}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:100px;padding-bottom:80px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(37,99,235,.04) 0%,transparent 70%);pointer-events:none}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;width:100%}
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr;gap:48px;text-align:center}}
+.hero-label{font-size:12px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:24px}
+.hero h1{font-size:clamp(40px,6vw,80px);font-weight:800;line-height:1.05;letter-spacing:-.03em;color:var(--primary);margin-bottom:24px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-sub{font-size:clamp(16px,2vw,20px);color:var(--text-secondary);line-height:1.7;max-width:520px;margin-bottom:40px}
+@media(max-width:900px){.hero-sub{margin-left:auto;margin-right:auto}}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.hero-ctas{justify-content:center}}
+.btn-primary{font-size:15px;font-weight:600;color:#fff;background:var(--accent);padding:16px 36px;border-radius:100px;transition:all .3s var(--ease);display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{background:#1D4ED8;transform:translateY(-2px);box-shadow:0 8px 30px rgba(37,99,235,.3)}
+.btn-secondary{font-size:15px;font-weight:600;color:var(--primary);background:transparent;padding:16px 36px;border-radius:100px;border:1.5px solid #E2E8F0;transition:all .3s var(--ease);display:inline-flex;align-items:center;gap:8px}
+.btn-secondary:hover{border-color:var(--primary);transform:translateY(-2px)}
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center}
+.hero-product{position:relative;width:380px;height:480px}
+@media(max-width:500px){.hero-product{width:260px;height:340px}}
+.hero-bottle{width:100%;height:100%;border-radius:24px;position:relative;overflow:hidden;background:linear-gradient(165deg,#F0F4FF 0%,#E8EFFE 40%,#D4E2FC 100%);box-shadow:0 40px 80px -20px rgba(15,23,42,.15),0 20px 40px -10px rgba(37,99,235,.1),inset 0 1px 0 rgba(255,255,255,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 30px;transition:transform .6s var(--ease)}
+.hero-bottle:hover{transform:translateY(-8px)}
+.hero-bottle-cap{width:60px;height:20px;background:linear-gradient(180deg,#94A3B8,#64748B);border-radius:6px 6px 2px 2px;margin-bottom:-2px;position:relative;z-index:2}
+.hero-bottle-neck{width:40px;height:30px;background:linear-gradient(90deg,rgba(255,255,255,.6),rgba(255,255,255,.1));border-radius:0 0 4px 4px;position:relative;z-index:2}
+.hero-bottle-body{width:160px;height:240px;background:linear-gradient(135deg,#2563EB,#1D4ED8,#1E40AF);border-radius:8px 8px 16px 16px;position:relative;overflow:hidden;box-shadow:inset -20px 0 40px rgba(0,0,0,.15),inset 20px 0 40px rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.hero-bottle-body::before{content:'';position:absolute;top:0;left:12px;width:3px;height:100%;background:rgba(255,255,255,.25);border-radius:2px}
+.hero-bottle-label{color:#fff;text-align:center;position:relative;z-index:1}
+.hero-bottle-label .brand{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.hero-bottle-label .product-name{font-size:11px;font-weight:400;opacity:.7;margin-top:4px;letter-spacing:.03em}
+.hero-bottle-shine{position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,.15) 45%,transparent 50%);pointer-events:none}
+.hero-reflection{position:absolute;bottom:-40px;left:50%;transform:translateX(-50%);width:200px;height:60px;background:radial-gradient(ellipse,rgba(37,99,235,.12) 0%,transparent 70%);filter:blur(10px)}
+.hero-float{position:absolute;border-radius:50%;opacity:.5;animation:heroFloat 6s ease-in-out infinite}
+.hero-float:nth-child(1){width:12px;height:12px;background:var(--accent);top:20%;left:10%;animation-delay:0s}
+.hero-float:nth-child(2){width:8px;height:8px;background:var(--success);top:60%;right:5%;animation-delay:2s}
+.hero-float:nth-child(3){width:6px;height:6px;background:var(--accent);bottom:20%;left:20%;animation-delay:4s}
+@keyframes heroFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-20px) scale(1.1)}}
+
+/* SECTION SPACING */
+section{padding:140px 0}
+@media(max-width:768px){section{padding:80px 0}}
+
+/* SECTION HEADER */
+.section-label{font-size:12px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.section-title{font-size:clamp(32px,4.5vw,60px);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--primary);margin-bottom:20px}
+.section-desc{font-size:18px;color:var(--text-secondary);line-height:1.7;max-width:560px}
+
+/* TRUST SECTION */
+.trust{background:var(--surface)}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:48px;margin-top:80px}
+@media(max-width:900px){.trust-grid{grid-template-columns:repeat(2,1fr);gap:32px}}
+@media(max-width:500px){.trust-grid{grid-template-columns:1fr}}
+.trust-item{padding:40px 0;border-bottom:1px solid #E2E8F0;transition:all .3s var(--ease)}
+.trust-item:hover{transform:translateY(-4px)}
+.trust-icon{width:48px;height:48px;border-radius:12px;background:rgba(37,99,235,.08);display:flex;align-items:center;justify-content:center;margin-bottom:20px;color:var(--accent)}
+.trust-icon svg{width:22px;height:22px;stroke-width:1.5}
+.trust-item h3{font-size:20px;font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
+.trust-item p{font-size:15px;color:var(--text-secondary);line-height:1.6}
+
+/* PRODUCT STORY */
+.product-story{overflow:hidden}
+.product-tabs{display:flex;gap:8px;margin-bottom:60px;flex-wrap:wrap}
+.product-tab{font-size:14px;font-weight:500;color:var(--text-secondary);padding:12px 24px;border-radius:100px;border:1.5px solid #E2E8F0;transition:all .3s var(--ease);cursor:pointer}
+.product-tab:hover{border-color:var(--primary);color:var(--primary)}
+.product-tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.product-showcase{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+@media(max-width:900px){.product-showcase{grid-template-columns:1fr;gap:40px}}
+.product-visual{aspect-ratio:3/4;border-radius:20px;overflow:hidden;position:relative;background:linear-gradient(165deg,#F0F4FF,#E8EFFE);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .5s var(--ease)}
+.product-visual:hover{transform:scale(1.01)}
+.product-visual-inner{width:60%;height:70%;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;box-shadow:0 30px 60px -15px rgba(15,23,42,.2);transition:all .5s var(--ease)}
+.product-visual:hover .product-visual-inner{transform:translateY(-8px)}
+.product-info h2{font-size:clamp(28px,3.5vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:16px}
+.product-info .product-tagline{font-size:18px;color:var(--accent);font-weight:500;margin-bottom:20px}
+.product-info .product-desc{font-size:17px;color:var(--text-secondary);line-height:1.8;margin-bottom:32px}
+.product-benefits{list-style:none;margin-bottom:36px}
+.product-benefits li{padding:10px 0;font-size:15px;color:var(--text-secondary);display:flex;align-items:center;gap:12px}
+.product-benefits li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--success);flex-shrink:0}
+.btn-outline{font-size:14px;font-weight:600;color:var(--primary);padding:14px 32px;border-radius:100px;border:1.5px solid #E2E8F0;transition:all .3s var(--ease);display:inline-flex;align-items:center;gap:8px}
+.btn-outline:hover{border-color:var(--primary);background:var(--primary);color:#fff}
+.product-zoom{position:absolute;bottom:20px;right:20px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;opacity:0;transition:all .3s var(--ease)}
+.product-visual:hover .product-zoom{opacity:1}
+.product-zoom svg{width:18px;height:18px;color:var(--primary)}
+
+/* BUSINESS SOLUTION */
+.business{background:var(--primary);color:#fff;position:relative;overflow:hidden}
+.business::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(37,99,235,.2) 0%,transparent 70%);pointer-events:none}
+.business .section-label{color:rgba(255,255,255,.5)}
+.business .section-title{color:#fff}
+.business .section-desc{color:rgba(255,255,255,.6)}
+.solution-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:rgba(255,255,255,.08);margin-top:80px;border-radius:16px;overflow:hidden}
+@media(max-width:900px){.solution-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.solution-grid{grid-template-columns:1fr}}
+.solution-item{background:var(--primary);padding:48px 32px;transition:all .4s var(--ease);cursor:default}
+.solution-item:hover{background:rgba(255,255,255,.06)}
+.solution-icon{width:44px;height:44px;border-radius:10px;background:rgba(37,99,235,.2);display:flex;align-items:center;justify-content:center;margin-bottom:24px;color:var(--accent)}
+.solution-icon svg{width:20px;height:20px;stroke-width:1.5}
+.solution-item h3{font-size:18px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
+.solution-item p{font-size:14px;color:rgba(255,255,255,.5);line-height:1.6}
+
+/* MARKET WALL */
+.market{background:var(--surface);text-align:center}
+.market .section-desc{margin:0 auto}
+.market-categories{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:60px}
+.market-cat{font-size:14px;font-weight:500;color:var(--text-secondary);padding:12px 28px;border-radius:100px;background:var(--bg);border:1px solid #E2E8F0;transition:all .3s var(--ease)}
+.market-cat:hover{color:var(--primary);border-color:var(--primary);transform:translateY(-2px)}
+
+/* ADVANTAGE */
+.advantage-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:80px;border:1px solid #E2E8F0;border-radius:20px;overflow:hidden}
+@media(max-width:768px){.advantage-grid{grid-template-columns:1fr}}
+.adv-item{padding:60px;border-bottom:1px solid #E2E8F0;border-right:1px solid #E2E8F0;transition:all .4s var(--ease)}
+.adv-item:hover{background:var(--surface)}
+.adv-item:nth-child(2n){border-right:none}
+.adv-item:nth-child(n+3){border-bottom:none}
+@media(max-width:768px){.adv-item{border-right:none!important}.adv-item:last-child{border-bottom:none}}
+.adv-number{font-size:64px;font-weight:900;letter-spacing:-.05em;color:rgba(37,99,235,.08);line-height:1;margin-bottom:16px}
+.adv-item h3{font-size:24px;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
+.adv-item p{font-size:16px;color:var(--text-secondary);line-height:1.7;max-width:400px}
+
+/* STATISTICS */
+.stats{background:var(--primary);color:#fff;padding:100px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:48px;text-align:center}
+@media(max-width:768px){.stats-grid{grid-template-columns:repeat(2,1fr);gap:40px}}
+.stat-item .stat-number{font-size:clamp(40px,5vw,64px);font-weight:900;letter-spacing:-.04em;line-height:1;margin-bottom:8px;color:#fff}
+.stat-item .stat-number span{color:var(--accent)}
+.stat-item .stat-label{font-size:14px;color:rgba(255,255,255,.5);font-weight:500;letter-spacing:.02em}
+
+/* PARALLAX STATEMENT */
+.parallax-statement{padding:200px 0;text-align:center;position:relative;overflow:hidden}
+.parallax-statement::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(37,99,235,.03) 0%,transparent 70%);pointer-events:none}
+.parallax-text{font-size:clamp(28px,4vw,56px);font-weight:800;letter-spacing:-.03em;line-height:1.2;color:var(--primary);max-width:900px;margin:0 auto}
+.parallax-text em{font-style:normal;color:var(--accent)}
+
+/* TESTIMONIAL */
+.testimonials{background:var(--surface)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:80px}
+@media(max-width:900px){.testi-grid{grid-template-columns:1fr;max-width:500px;margin-left:auto;margin-right:auto}}
+.testi-card{background:var(--bg);border-radius:16px;padding:36px;border:1px solid #E2E8F0;transition:all .4s var(--ease);display:flex;flex-direction:column}
+.testi-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -10px rgba(15,23,42,.08)}
+.testi-card:nth-child(1){grid-row:span 2;padding:44px}
+.testi-card:nth-child(1) .testi-text{font-size:18px}
+.testi-stars{display:flex;gap:3px;margin-bottom:20px;color:#F59E0B}
+.testi-stars svg{width:16px;height:16px;fill:currentColor}
+.testi-text{font-size:15px;color:var(--text-secondary);line-height:1.8;flex:1;margin-bottom:24px}
+.testi-author{display:flex;align-items:center;gap:14px;padding-top:20px;border-top:1px solid #F1F5F9}
+.testi-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,#E2E8F0,#CBD5E1);flex-shrink:0}
+.testi-name{font-size:15px;font-weight:600}
+.testi-role{font-size:13px;color:var(--text-tertiary);margin-top:2px}
+
+/* FAQ */
+.faq-list{max-width:760px;margin:60px auto 0}
+.faq-item{border-bottom:1px solid #E2E8F0}
+.faq-question{width:100%;display:flex;align-items:center;justify-content:space-between;padding:24px 0;font-size:17px;font-weight:600;color:var(--primary);text-align:left;letter-spacing:-.01em;transition:color .3s var(--ease);cursor:pointer}
+.faq-question:hover{color:var(--accent)}
+.faq-icon{width:24px;height:24px;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .3s var(--ease)}
+.faq-icon svg{width:14px;height:14px;color:var(--text-secondary);transition:transform .3s var(--ease)}
+.faq-item.open .faq-icon{background:var(--accent)}
+.faq-item.open .faq-icon svg{color:#fff;transform:rotate(180deg)}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .4s var(--ease),padding .4s var(--ease)}
+.faq-item.open .faq-answer{max-height:300px}
+.faq-answer p{padding:0 0 24px;font-size:16px;color:var(--text-secondary);line-height:1.8}
+
+/* CONTACT */
+.contact{text-align:center;background:var(--surface)}
+.contact .section-desc{margin:0 auto 48px}
+.contact-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:48px}
+@media(max-width:768px){.contact-cards{grid-template-columns:1fr;max-width:400px;margin-left:auto;margin-right:auto}}
+.contact-card{background:var(--bg);border:1px solid #E2E8F0;border-radius:16px;padding:36px;transition:all .3s var(--ease)}
+.contact-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px -8px rgba(15,23,42,.06)}
+.contact-card-icon{width:44px;height:44px;border-radius:10px;background:rgba(37,99,235,.08);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;color:var(--accent)}
+.contact-card-icon svg{width:20px;height:20px;stroke-width:1.5}
+.contact-card h3{font-size:15px;font-weight:600;margin-bottom:6px}
+.contact-card p{font-size:14px;color:var(--text-secondary);line-height:1.6}
+
+/* FOOTER */
+.footer{padding:60px 0;border-top:1px solid #E2E8F0}
+.footer-inner{display:flex;align-items:center;justify-content:space-between}
+@media(max-width:768px){.footer-inner{flex-direction:column;gap:16px;text-align:center}}
+.footer-logo{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.footer-logo span{color:var(--accent)}
+.footer-copy{font-size:13px;color:var(--text-tertiary)}
+
+/* PRODUCT MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:2000;opacity:0;visibility:hidden;transition:all .4s var(--ease);display:flex;align-items:center;justify-content:center;padding:40px}
+.modal-overlay.open{opacity:1;visibility:visible}
+.modal-content{background:var(--bg);border-radius:20px;max-width:900px;width:100%;max-height:90vh;overflow-y:auto;transform:scale(.95) translateY(20px);transition:transform .4s var(--ease);position:relative}
+.modal-overlay.open .modal-content{transform:scale(1) translateY(0)}
+.modal-close{position:absolute;top:20px;right:20px;width:40px;height:40px;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center;z-index:10;transition:all .3s var(--ease);cursor:pointer}
+.modal-close:hover{background:#E2E8F0}
+.modal-close svg{width:18px;height:18px;color:var(--primary)}
+.modal-product{display:grid;grid-template-columns:1fr 1fr;min-height:500px}
+@media(max-width:768px){.modal-product{grid-template-columns:1fr}}
+.modal-product-visual{background:linear-gradient(165deg,#F0F4FF,#E8EFFE);display:flex;align-items:center;justify-content:center;padding:60px;border-radius:20px 0 0 20px}
+@media(max-width:768px){.modal-product-visual{border-radius:20px 20px 0 0;padding:40px;min-height:300px}}
+.modal-product-info{padding:60px;display:flex;flex-direction:column;justify-content:center}
+@media(max-width:768px){.modal-product-info{padding:32px}}
+.modal-product-info h2{font-size:32px;font-weight:800;letter-spacing:-.03em;margin-bottom:8px}
+.modal-product-info .modal-tagline{font-size:16px;color:var(--accent);font-weight:500;margin-bottom:20px}
+.modal-product-info .modal-desc{font-size:16px;color:var(--text-secondary);line-height:1.8;margin-bottom:28px}
+
+/* NOTIFICATION */
+.notification-popup{position:fixed;bottom:24px;left:24px;z-index:1500;background:var(--primary);border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:14px;max-width:340px;box-shadow:0 20px 50px -10px rgba(15,23,42,.4);transform:translateY(120%);transition:transform .5s var(--ease);border:1px solid rgba(255,255,255,.08)}
+@media(max-width:500px){.notification-popup{left:12px;right:12px;bottom:12px;max-width:none}}
+.notification-popup.show{transform:translateY(0)}
+.notif-indicator{width:8px;height:8px;border-radius:50%;background:var(--danger);flex-shrink:0;animation:notifPulse 2s ease-in-out infinite}
+@keyframes notifPulse{0%,100%{opacity:1}50%{opacity:.4}}
+.notif-content{flex:1;min-width:0}
+.notif-text{font-size:13px;color:rgba(255,255,255,.9);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.notif-time{font-size:11px;color:rgba(255,255,255,.4);margin-top:3px}
+
+/* MOBILE STICKY CTA */
+.mobile-cta{position:fixed;bottom:0;left:0;right:0;padding:12px 20px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0));background:rgba(255,255,255,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid rgba(0,0,0,.06);z-index:900;display:none;justify-content:center}
+@media(max-width:768px){.mobile-cta{display:flex}}
+.mobile-cta .btn-primary{width:100%;max-width:400px;justify-content:center;padding:14px 24px;font-size:15px}
+
+/* ADMIN */
+.admin-overlay{position:fixed;inset:0;background:var(--bg);z-index:3000;opacity:0;visibility:hidden;transition:all .4s var(--ease);overflow-y:auto}
+.admin-overlay.open{opacity:1;visibility:visible}
+.admin-header{position:sticky;top:0;background:rgba(255,255,255,.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid #E2E8F0;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;z-index:10}
+.admin-header-left{display:flex;align-items:center;gap:16px}
+.admin-header h2{font-size:18px;font-weight:700}
+.admin-badge{font-size:11px;font-weight:600;background:var(--accent);color:#fff;padding:4px 10px;border-radius:100px;letter-spacing:.03em}
+.admin-close{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.admin-close:hover{background:var(--surface)}
+.admin-close svg{width:18px;height:18px;color:var(--primary)}
+.admin-body{max-width:1200px;margin:0 auto;padding:32px}
+.admin-tabs{display:flex;gap:4px;background:var(--surface);padding:4px;border-radius:12px;margin-bottom:32px;overflow-x:auto}
+.admin-tab{font-size:13px;font-weight:500;color:var(--text-secondary);padding:10px 20px;border-radius:8px;white-space:nowrap;transition:all .2s}
+.admin-tab:hover{color:var(--primary)}
+.admin-tab.active{background:var(--bg);color:var(--primary);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.admin-panel{display:none}
+.admin-panel.active{display:block}
+.admin-card{background:var(--bg);border:1px solid #E2E8F0;border-radius:12px;overflow:hidden}
+.admin-card-header{padding:20px 24px;border-bottom:1px solid #F1F5F9;display:flex;align-items:center;justify-content:space-between}
+.admin-card-header h3{font-size:16px;font-weight:700}
+.admin-card-body{padding:24px}
+.admin-table{width:100%;border-collapse:collapse}
+.admin-table th{text-align:left;font-size:12px;font-weight:600;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.05em;padding:12px 16px;border-bottom:1px solid #F1F5F9}
+.admin-table td{padding:14px 16px;font-size:14px;border-bottom:1px solid #F8FAFC;vertical-align:middle}
+.admin-table tr:last-child td{border-bottom:none}
+.admin-table tr:hover td{background:var(--surface)}
+.btn-sm{font-size:12px;font-weight:600;padding:8px 16px;border-radius:8px;transition:all .2s}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{background:#1D4ED8}
+.btn-danger-sm{background:rgba(220,38,38,.08);color:var(--danger)}
+.btn-danger-sm:hover{background:rgba(220,38,38,.15)}
+.btn-ghost{background:var(--surface);color:var(--primary)}
+.btn-ghost:hover{background:#E2E8F0}
+.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){.admin-form{grid-template-columns:1fr}}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:13px;font-weight:600;color:var(--text-secondary)}
+.form-group input,.form-group textarea,.form-group select{padding:12px 16px;border:1.5px solid #E2E8F0;border-radius:10px;font-size:14px;transition:border-color .2s;outline:none;background:var(--bg)}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--accent)}
+.form-group textarea{resize:vertical;min-height:80px}
+.admin-stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
+@media(max-width:768px){.admin-stats-grid{grid-template-columns:repeat(2,1fr)}}
+.admin-stat-card{background:var(--bg);border:1px solid #E2E8F0;border-radius:12px;padding:24px}
+.admin-stat-card .label{font-size:12px;font-weight:600;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.admin-stat-card .value{font-size:28px;font-weight:800;letter-spacing:-.03em}
+.admin-chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:32px}
+@media(max-width:768px){.admin-chart-grid{grid-template-columns:1fr}}
+.chart-card{background:var(--bg);border:1px solid #E2E8F0;border-radius:12px;padding:24px}
+.chart-card h3{font-size:15px;font-weight:700;margin-bottom:20px}
+.admin-modal{position:fixed;inset:0;background:rgba(15,23,42,.5);backdrop-filter:blur(4px);z-index:4000;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:all .3s var(--ease)}
+.admin-modal.open{opacity:1;visibility:visible}
+.admin-modal-content{background:var(--bg);border-radius:16px;max-width:560px;width:100%;max-height:90vh;overflow-y:auto;padding:32px;transform:scale(.95);transition:transform .3s var(--ease)}
+.admin-modal.open .admin-modal-content{transform:scale(1)}
+.admin-modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.admin-modal-header h3{font-size:18px;font-weight:700}
+.media-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:600px){.media-grid{grid-template-columns:repeat(2,1fr)}}
+.media-item{aspect-ratio:1;border-radius:10px;overflow:hidden;border:2px solid transparent;cursor:pointer;position:relative;transition:all .2s}
+.media-item:hover{border-color:var(--accent)}
+.media-item img{width:100%;height:100%;object-fit:cover}
+.media-item .media-delete{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;font-size:12px}
+.media-item:hover .media-delete{opacity:1}
+.upload-zone{border:2px dashed #CBD5E1;border-radius:12px;padding:40px;text-align:center;cursor:pointer;transition:all .2s}
+.upload-zone:hover{border-color:var(--accent);background:rgba(37,99,235,.02)}
+.upload-zone svg{width:32px;height:32px;color:var(--text-tertiary);margin:0 auto 12px}
+.upload-zone p{font-size:14px;color:var(--text-secondary)}
+
+/* PASSWORD MODAL */
+.password-modal{position:fixed;inset:0;background:rgba(15,23,42,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:3500;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all .3s var(--ease)}
+.password-modal.open{opacity:1;visibility:visible}
+.password-box{background:var(--bg);border-radius:16px;padding:40px;max-width:380px;width:90%;text-align:center;transform:scale(.95);transition:transform .3s var(--ease)}
+.password-modal.open .password-box{transform:scale(1)}
+.password-box h3{font-size:18px;font-weight:700;margin-bottom:8px}
+.password-box p{font-size:14px;color:var(--text-secondary);margin-bottom:24px}
+.password-box input{width:100%;padding:14px 16px;border:1.5px solid #E2E8F0;border-radius:10px;font-size:16px;text-align:center;letter-spacing:4px;outline:none;transition:border-color .2s}
+.password-box input:focus{border-color:var(--accent)}
+.password-error{font-size:13px;color:var(--danger);margin-top:12px;min-height:20px}
+
+/* TOAST */
+.toast-container{position:fixed;top:24px;right:24px;z-index:5000;display:flex;flex-direction:column;gap:8px}
+.toast{padding:14px 20px;border-radius:10px;font-size:14px;font-weight:500;color:#fff;transform:translateX(120%);transition:transform .4s var(--ease);max-width:360px;box-shadow:0 10px 30px -5px rgba(0,0,0,.2)}
+.toast.show{transform:translateX(0)}
+.toast-success{background:#059669}
+.toast-error{background:var(--danger)}
+.toast-info{background:var(--accent)}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header" id="header">
+<div class="header-inner">
+<div class="logo" id="logoClick" title="Mama Kinclong">Mama<span>Kinclong</span></div>
+<nav class="nav" id="mainNav">
+<a href="#hero">Home</a>
+<a href="#products">Produk</a>
+<a href="#business">Solusi Bisnis</a>
+<a href="#advantage">Keunggulan</a>
+<a href="#about">Tentang Kami</a>
+<a href="#testimonials">Testimoni</a>
+<a href="#contact">Kontak</a>
+<button class="btn-partner" onclick="scrollToContact()">Menjadi Mitra</button>
+</nav>
+<div class="hamburger" id="hamburger" aria-label="Menu">
+<span></span><span></span><span></span>
+</div>
+</div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+<div class="container">
+<div class="hero-inner">
+<div>
+<div class="hero-label reveal">Professional Cleaning Solution</div>
+<h1 class="reveal reveal-delay-1">Bersih Maksimal.<br>Standar <em>Profesional</em>.</h1>
+<p class="hero-sub reveal reveal-delay-2">Solusi sabun cair berkualitas tinggi untuk rumah tangga modern dan berbagai kebutuhan bisnis.</p>
+<div class="hero-ctas reveal reveal-delay-3">
+<a href="#contact" class="btn-primary">Menjadi Mitra <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+<a href="#products" class="btn-secondary">Lihat Produk</a>
+</div>
+</div>
+<div class="hero-visual reveal reveal-delay-2">
+<div class="hero-product">
+<div class="hero-float"></div>
+<div class="hero-float"></div>
+<div class="hero-float"></div>
+<div class="hero-bottle" id="heroBottle">
+<div class="hero-bottle-cap"></div>
+<div class="hero-bottle-neck"></div>
+<div class="hero-bottle-body">
+<div class="hero-bottle-shine"></div>
+<div class="hero-bottle-label">
+<div class="brand">Mama Kinclong</div>
+<div class="product-name">Sabun Cair Premium</div>
+</div>
+</div>
+</div>
+<div class="hero-reflection"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- TRUST -->
+<section class="trust" id="about">
+<div class="container">
+<div class="section-label reveal">Mengapa Mama Kinclong</div>
+<div class="section-title reveal reveal-delay-1">Standar yang<br>tidak perlu diragukan.</div>
+<div class="section-desc reveal reveal-delay-2">Kami membangun kepercayaan melalui konsistensi kualitas, efisiensi formulasi, dan komitmen terhadap standar profesional tertinggi.</div>
+<div class="trust-grid">
+<div class="trust-item reveal reveal-delay-1">
+<div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+<h3>Kualitas</h3>
+<p>Formulasi teruji dengan bahan aktif berkualitas tinggi untuk hasil bersih yang konsisten di setiap pemakaian.</p>
+</div>
+<div class="trust-item reveal reveal-delay-2">
+<div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+<h3>Konsistensi</h3>
+<p>Setiap botol yang keluar dari produksi kami menjalani kontrol kualitas ketat untuk memastikan standar yang sama.</p>
+</div>
+<div class="trust-item reveal reveal-delay-3">
+<div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+<h3>Efisiensi</h3>
+<p>Konsentrasi optimal yang dirancang untuk membersihkan lebih banyak dengan lebih sedikit — hemat waktu dan biaya operasional.</p>
+</div>
+<div class="trust-item reveal reveal-delay-4">
+<div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+<h3>Kepercayaan</h3>
+<p>Dipercaya oleh ribuan pelanggan dari berbagai segmen — mulai dari rumah tangga hingga institusi besar.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PRODUCT STORY -->
+<section class="product-story" id="products">
+<div class="container">
+<div class="section-label reveal">Produk Kami</div>
+<div class="section-title reveal reveal-delay-1">Dirancang untuk<br>performa terbaik.</div>
+<div class="product-tabs reveal reveal-delay-2" id="productTabs"></div>
+<div class="product-showcase" id="productShowcase"></div>
+</div>
+</section>
+
+<!-- BUSINESS SOLUTION -->
+<section class="business" id="business">
+<div class="container">
+<div class="section-label reveal">Solusi Bisnis</div>
+<div class="section-title reveal reveal-delay-1">Skala yang sesuai<br>untuk operasi Anda.</div>
+<div class="section-desc reveal reveal-delay-2">Dari laundry skala kecil hingga rumah sakit besar — kami menyediakan solusi pembersihan yang disesuaikan dengan kebutuhan spesifik industri Anda.</div>
+<div class="solution-grid">
+<div class="solution-item reveal reveal-delay-1">
+<div class="solution-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11v11h-11z" transform="rotate(45 12 12)"/><path d="m18 2 4 4"/><path d="m2 18 4 4"/></svg></div>
+<h3>Laundry</h3>
+<p>Formulasi khusus untuk mesin cuci komersial dengan hasil bersih dan wangi tahan lama.</p>
+</div>
+<div class="solution-item reveal reveal-delay-2">
+<div class="solution-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9h1"/><path d="M9 13h1"/><path d="M9 17h1"/></svg></div>
+<h3>Rumah Sakit</h3>
+<p>Standar antiseptik tinggi untuk lingkungan medis yang membutuhkan kebersihan absolut.</p>
+</div>
+<div class="solution-item reveal reveal-delay-3">
+<div class="solution-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg></div>
+<h3>Hotel</h3>
+<p>Memberikan kesan bersih dan segar yang menjadi standar hospitality kelas atas.</p>
+</div>
+<div class="solution-item reveal reveal-delay-2">
+<div class="solution-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+<h3>Kantor</h3>
+<p>Membantu menjaga kebersihan area kerja untuk produktivitas dan kenyamanan karyawan.</p>
+</div>
+<div class="solution-item reveal reveal-delay-3">
+<div class="solution-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></div>
+<h3>Restoran</h3>
+<p>Formulasi food-grade safe untuk membersihkan peralatan dan area makan dengan standar ketat.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- MARKET WALL -->
+<section class="market">
+<div class="container">
+<div class="section-label reveal">Dipercaya Berbagai Industri</div>
+<div class="section-title reveal reveal-delay-1">Melayani kebutuhan<br>yang beragam.</div>
+<div class="section-desc reveal reveal-delay-2">Dari rumah tangga hingga industri besar, Mama Kinclong hadir di setiap lini kebersihan yang membutuhkan standar profesional.</div>
+<div class="market-categories reveal reveal-delay-3">
+<div class="market-cat">Rumah Tangga</div>
+<div class="market-cat">Laundry</div>
+<div class="market-cat">Hotel</div>
+<div class="market-cat">Rumah Sakit</div>
+<div class="market-cat">Kantor</div>
+<div class="market-cat">Restoran</div>
+<div class="market-cat">Supermarket</div>
+<div class="market-cat">Cuci Mobil</div>
+</div>
+</div>
+</section>
+
+<!-- ADVANTAGE -->
+<section class="advantage" id="advantage">
+<div class="container">
+<div class="section-label reveal">Keunggulan</div>
+<div class="section-title reveal reveal-delay-1">Empat pilar yang<br>mendefinisikan kami.</div>
+<div class="advantage-grid">
+<div class="adv-item reveal reveal-delay-1">
+<div class="adv-number">01</div>
+<h3>Efisien</h3>
+<p>Konsentrasi tinggi dengan daya bersih maksimal. Satu botol setara dengan performa berbagai produk konvensional.</p>
+</div>
+<div class="adv-item reveal reveal-delay-2">
+<div class="adv-number">02</div>
+<h3>Hemat</h3>
+<p>Formulasi ekonomis yang mengurangi biaya operasional tanpa mengorbankan kualitas pembersihan.</p>
+</div>
+<div class="adv-item reveal reveal-delay-3">
+<div class="adv-number">03</div>
+<h3>Berkualitas</h3>
+<p>Dihasilkan dari bahan-bahan terpilih dengan standar produksi yang ketat dan teruji secara konsisten.</p>
+</div>
+<div class="adv-item reveal reveal-delay-4">
+<div class="adv-number">04</div>
+<h3>Terpercaya</h3>
+<p>Reputasi yang dibangun dari ribuan pelanggan puas dan repeat order yang terus meningkat setiap bulannya.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- STATISTICS -->
+<section class="stats" id="statsSection">
+<div class="container">
+<div class="stats-grid">
+<div class="stat-item reveal">
+<div class="stat-number"><span class="counter" data-target="1000">0</span><span>+</span></div>
+<div class="stat-label">Pelanggan Aktif</div>
+</div>
+<div class="stat-item reveal reveal-delay-1">
+<div class="stat-number"><span class="counter" data-target="120">0</span><span>+</span></div>
+<div class="stat-label">Kota Distribusi</div>
+</div>
+<div class="stat-item reveal reveal-delay-2">
+<div class="stat-number"><span class="counter" data-target="85">0</span><span>%</span></div>
+<div class="stat-label">Repeat Order</div>
+</div>
+<div class="stat-item reveal reveal-delay-3">
+<div class="stat-number"><span class="counter" data-target="4">0</span></div>
+<div class="stat-label">Produk Utama</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PARALLAX STATEMENT -->
+<section class="parallax-statement">
+<div class="container">
+<p class="parallax-text reveal">Kebersihan yang dipercaya<br><em>ribuan pelanggan</em> setiap hari.</p>
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+<div class="container">
+<div class="section-label reveal">Testimoni</div>
+<div class="section-title reveal reveal-delay-1">Dari mereka yang<br>telah merasakannya.</div>
+<div class="testi-grid" id="testiGrid"></div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+<div class="container">
+<div class="section-label reveal">FAQ</div>
+<div class="section-title reveal reveal-delay-1">Pertanyaan yang<br>sering diajukan.</div>
+<div class="faq-list" id="faqList"></div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+<div class="container">
+<div class="section-label reveal">Kontak</div>
+<div class="section-title reveal reveal-delay-1">Bangun standar kebersihan<br>bersama Mama Kinclong.</div>
+<div class="section-desc reveal reveal-delay-2">Hubungi kami untuk diskusi kebutuhan bisnis Anda. Tim kami siap memberikan solusi terbaik.</div>
+<div class="contact-cards reveal reveal-delay-3">
+<div class="contact-card">
+<div class="contact-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+<h3>WhatsApp</h3>
+<p>08112745007</p>
+</div>
+<div class="contact-card">
+<div class="contact-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+<h3>Alamat</h3>
+<p>Padma Boulevard Blok B1 No 19, Graha Padma, Semarang Barat, Kota Semarang</p>
+</div>
+<div class="contact-card">
+<div class="contact-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+<h3>Email</h3>
+<p>info@mamakinclong.com</p>
+</div>
+</div>
+<div class="reveal reveal-delay-4">
+<a href="https://wa.me/6208112745007" target="_blank" class="btn-primary" style="font-size:16px;padding:18px 48px">Hubungi Kami <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+<div class="container">
+<div class="footer-inner">
+<div class="footer-logo">Mama<span>Kinclong</span></div>
+<div class="footer-copy">&copy; 2025 Mama Kinclong. All rights reserved.</div>
+</div>
+</div>
+</footer>
+
+<!-- MOBILE STICKY CTA -->
+<div class="mobile-cta">
+<a href="https://wa.me/6208112745007" target="_blank" class="btn-primary">Hubungi Kami via WhatsApp</a>
+</div>
+
+<!-- NOTIFICATION POPUP -->
+<div class="notification-popup" id="notifPopup">
+<div class="notif-indicator"></div>
+<div class="notif-content">
+<div class="notif-text" id="notifText"></div>
+<div class="notif-time" id="notifTime"></div>
+</div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="productModal">
+<div class="modal-content">
+<button class="modal-close" onclick="closeProductModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+<div class="modal-product" id="modalProduct"></div>
+</div>
+</div>
+
+<!-- PASSWORD MODAL -->
+<div class="password-modal" id="passwordModal">
+<div class="password-box">
+<h3>Admin Access</h3>
+<p>Masukkan password untuk melanjutkan</p>
+<input type="password" id="adminPasswordInput" placeholder="····" maxlength="6" autocomplete="off">
+<div class="password-error" id="passwordError"></div>
+</div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ADMIN OVERLAY -->
+<div class="admin-overlay" id="adminOverlay">
+<div class="admin-header">
+<div class="admin-header-left">
+<h2>Mama Kinclong</h2>
+<span class="admin-badge">ADMIN</span>
+</div>
+<button class="admin-close" onclick="closeAdmin()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+</div>
+<div class="admin-body">
+<div class="admin-tabs" id="adminTabs">
+<div class="admin-tab active" data-tab="dashboard">Dashboard</div>
+<div class="admin-tab" data-tab="products">Produk</div>
+<div class="admin-tab" data-tab="testimonials">Testimoni</div>
+<div class="admin-tab" data-tab="faq">FAQ</div>
+<div class="admin-tab" data-tab="notifications">Notifikasi</div>
+<div class="admin-tab" data-tab="leads">Leads</div>
+<div class="admin-tab" data-tab="contact">Kontak</div>
+<div class="admin-tab" data-tab="media">Media</div>
+<div class="admin-tab" data-tab="settings">Pengaturan</div>
+</div>
+<div class="admin-panel active" id="panel-dashboard"></div>
+<div class="admin-panel" id="panel-products"></div>
+<div class="admin-panel" id="panel-testimonials"></div>
+<div class="admin-panel" id="panel-faq"></div>
+<div class="admin-panel" id="panel-notifications"></div>
+<div class="admin-panel" id="panel-leads"></div>
+<div class="admin-panel" id="panel-contact"></div>
+<div class="admin-panel" id="panel-media"></div>
+<div class="admin-panel" id="panel-settings"></div>
+</div>
+</div>
+
+<!-- ADMIN EDIT MODAL -->
+<div class="admin-modal" id="adminModal">
+<div class="admin-modal-content" id="adminModalContent"></div>
+</div>
+
+<script>
+/* ============================================
+   DATA STORE — LocalStorage backed
+   ============================================ */
+const STORAGE_KEY = 'mamakinclong_data';
+const DEFAULT_DATA = {
+  products: [
+    {id:1,name:'Sabun Cair Cuci Baju',tagline:'Bersih lembut, wangi tahan lama',desc:'Dirancang khusus untuk menjaga kelembutan serat kain sambil menghilangkan noda membandel. Formula pH seimbang melindungi tangan dan membuat pakaian tetap segar sepanjang hari. Cocok untuk mesin cuci maupun cuci tangan.',benefits:['Efektif menghilangkan noda minyak dan tanah','pH seimbang, aman untuk tangan','Wangi tahan lama hingga 72 jam','Cocok untuk semua jenis kain'],color:'#2563EB',colorLight:'#EFF6FF'},
+    {id:2,name:'Sabun Cair Cuci Piring',tagline:'Lemak terangkat, tangan tetap lembut',desc:'Formulasi konsentrat yang mampu memecah lemak dan minyak dengan cepat. Dilengkapi pelembut alami yang menjaga kelembutan tangan meskipun digunakan secara intensif. Hasil bilas bersih tanpa residu.',benefits:['Memecah lemak 3x lebih cepat','Pelembut alami untuk tangan','Bilas bersih tanpa residu','Hemat pemakaian hingga 40%'],color:'#059669',colorLight:'#ECFDF5'},
+    {id:3,name:'Pel Lantai',tagline:'Lantai bersih mengkilap, antispek',desc:'Solusi pel lantai multi-surface dengan formula antiseptik ringan. Memberikan hasil bersih mengkilap tanpa meninggalkan bekas atau lengket. Aman untuk keramik, granit, marmer, dan vinyl.',benefits:['Multi-surface: keramik, granit, marmer','Antispek, tidak meninggalkan bekas','Formula antiseptik ringan','Aroma segar menyegarkan ruangan'],color:'#D97706',colorLight:'#FFFBEB'},
+    {id:4,name:'Sabun Cuci Mobil',tagline:'Bersih profesional tanpa gores',desc:'Formula pH netral yang aman untuk semua jenis cat kendaraan. Busa kental membantu mengangkat kotoran dan debu tanpa perlu menggosok keras. Memberikan kilap natural dan lapisan pelindung sementara.',benefits:['pH netral, aman untuk cat','Busa kental, angkat kotoran efektif','Kilap natural tanpa wax tambahan','Dapat digunakan untuk motor dan mobil'],color:'#7C3AED',colorLight:'#F5F3FF'}
+  ],
+  testimonials: [
+    {id:1,name:'Budi Santoso',role:'Pemilik Laundry Express',text:'Sudah 2 tahun menggunakan Mama Kinclong untuk semua outlet laundry kami. Kualitasnya sangat konsisten, pelanggan kami puas, dan biaya operasional turun hampir 30%. Ini bukan sekadar sabun — ini investasi bisnis.',rating:5,avatar:''},
+    {id:2,name:'Sari Dewi',role:'Housekeeping Manager — Hotel Grand Semarang',text:'Standar kebersihan hotel kami meningkat signifikan sejak beralih ke Mama Kinclong. Tim housekeeping lebih efisien dan tamu kami selalu komplain soal kebersihan.',rating:5,avatar:''},
+    {id:3,name:'Agus Prasetyo',role:'Pemilik Cuci Mobil Premium',text:'Pelanggan langsung notice perbedaan saat kami pakai Mama Kinclong. Cat mobil tetap terlindungi, hasilnya kilap seperti baru. Repeat customer meningkat pesat.',rating:5,avatar:''},
+    {id:4,name:'Linda Kusuma',role:'Ibu Rumah Tangga',text:'Awalnya coba-coba, sekarang sudah langganan 8 bulan. Pakaian anak-anak jadi bersih maksimal tapi tetap lembut. Wanginya juga tahan lama, beda banget sama produk biasa.',rating:5,avatar:''},
+    {id:5,name:'Dr. Hendra Wijaya',role:'Direktur RS Medika Sejahtera',text:'Untuk lingkungan rumah sakit, standar kebersihan bukan main-main. Mama Kinclong memenuhi ekspektasi kami dengan formulasi yang efektif dan konsisten.',rating:5,avatar:''},
+    {id:6,name:'Ratna Sari',role:'Operations Manager — Restoran Nusantara',text:'Kebersihan dapur dan area makan adalah prioritas utama kami. Mama Kinclong membantu kami menjaga standar higienitas dengan efisien dan biaya yang terukur.',rating:5,avatar:''}
+  ],
+  faqs: [
+    {id:1,question:'Apakah Mama Kinclong aman untuk semua jenis permukaan?',answer:'Ya, setiap produk kami dirancang dengan formula yang aman untuk permukaan yang dituju. Sabun cuci piring kami aman untuk tangan, pel lantai kami cocok untuk keramik hingga marmer, dan sabun cuci mobil kami pH netral sehingga aman untuk semua jenis cat.'},
+    {id:2,question:'Bagaimana cara menjadi mitra atau distributor?',answer:'Anda bisa menghubungi tim kami melalui WhatsApp di 08112745007 atau email ke info@mamakinclong.com. Tim kami akan membantu Anda dengan proses pendaftaran, persyaratan, dan skema kerjasama yang sesuai.'},
+    {id:3,question:'Apakah tersedia dalam kemasan grosir?',answer:'Tentu. Kami menyediakan berbagai ukuran kemasan mulai dari 800ml untuk penggunaan rumah tangga hingga 5 liter dan 20 liter untuk kebutuhan bisnis dan industri. Harga grosir tersedia untuk pembelian dalam jumlah tertentu.'},
+    {id:4,question:'Berapa lama pengiriman?',answer:'Untuk area Semarang dan sekitarnya, pengiriman biasanya 1-2 hari kerja. Untuk luar kota, estimasi 2-5 hari kerja tergantung lokasi. Kami bekerja sama dengan berbagai jasa pengiriman terpercaya.'},
+    {id:5,question:'Apakah produk sudah teruji dan bersertifikat?',answer:'Semua produk Mama Kinclong telah melewati uji laboratorium dan memenuhi standar SNI. Kami juga memiliki sertifikat halal dari lembaga terakreditasi untuk menjamin keamanan dan kenyamanan konsumen.'}
+  ],
+  notifications: [
+    {id:1,text:'Laundry Bersih Jaya di Semarang baru saja memesan 5 galon Sabun Cuci Baju',time:'2 menit lalu',active:true},
+    {id:2,text:'Hotel Bintang Lima Surabaya memperpanjang kontrak bulanan',time:'15 menit lalu',active:true},
+    {id:3,text:'Rumah Sakit Harapan Medika menambah pesanan Pel Lantai',time:'32 menit lalu',active:true},
+    {id:4,text:'Ibu Ratna dari Jakarta memesan paket rumah tangga',time:'1 jam lalu',active:true},
+    {id:5,text:'Cuci Mobil Premium Bandung menjadi mitra baru',time:'2 jam lalu',active:true}
+  ],
+  leads: [
+    {id:1,name:'PT Segar Bersih',contact:'081234567890',type:'Laundry',status:'Follow Up',date:'2025-01-15'},
+    {id:2,name:'Hotel Matahari',contact:'082345678901',type:'Hotel',status:'Negosiasi',date:'2025-01-14'},
+    {id:3,name:'RS Sehat Sentosa',contact:'083456789012',type:'Rumah Sakit',status:'Closing',date:'2025-01-13'},
+    {id:4,name:'Laundry Kilat Express',contact:'084567890123',type:'Laundry',status:'Baru',date:'2025-01-12'},
+    {id:5,name:'Kantor Pajak Semarang',contact:'085678901234',type:'Kantor',status:'Follow Up',date:'2025-01-11'}
+  ],
+  contactInfo: {phone:'08112745007',address:'Padma Boulevard Blok B1 No 19, Graha Padma, Semarang Barat, Kota Semarang',email:'info@mamakinclong.com'},
+  stats: {customers:1000,cities:120,repeatOrder:85,products:4},
+  media: [],
+  adminPassword: '880088'
+};
+
+function loadData(){
+  try{const d=localStorage.getItem(STORAGE_KEY);return d?JSON.parse(d):JSON.parse(JSON.stringify(DEFAULT_DATA))}catch(e){return JSON.parse(JSON.stringify(DEFAULT_DATA))}}
+function saveData(d){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(d))}catch(e){}}
+let DB = loadData();
+
+/* ============================================
+   UTILITY FUNCTIONS
+   ============================================ */
+function showToast(msg,type='success'){
+  const c=document.getElementById('toastContainer');
+  const t=document.createElement('div');
+  t.className=`toast toast-${type}`;t.textContent=msg;c.appendChild(t);
+  requestAnimationFrame(()=>t.classList.add('show'));
+  setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),400)},3000);
+}
+function generateId(arr){return arr.length?Math.max(...arr.map(i=>i.id))+1:1}
+function statusColor(s){
+  const m={'Baru':'#2563EB','Follow Up':'#D97706','Negosiasi':'#7C3AED','Closing':'#059669','Lost':'#DC2626'};
+  return m[s]||'#64748B';
+}
+
+/* ============================================
+   HEADER — Scroll & Mobile
+   ============================================ */
+const header=document.getElementById('header');
+const hamburger=document.getElementById('hamburger');
+const mainNav=document.getElementById('mainNav');
+window.addEventListener('scroll',()=>{header.classList.toggle('scrolled',window.scrollY>50)},{passive:true});
+hamburger.addEventListener('click',()=>{
+  hamburger.classList.toggle('active');
+  mainNav.classList.toggle('open');
+  document.body.style.overflow=mainNav.classList.contains('open')?'hidden':'';
+});
+mainNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  hamburger.classList.remove('active');mainNav.classList.remove('open');document.body.style.overflow='';
+}));
+function scrollToContact(){document.getElementById('contact').scrollIntoView({behavior:'smooth'})}
+
+/* ============================================
+   HERO PARALLAX (subtle)
+   ============================================ */
+const heroBottle=document.getElementById('heroBottle');
+window.addEventListener('mousemove',e=>{
+  if(window.innerWidth<900)return;
+  const x=(e.clientX/window.innerWidth-.5)*20;
+  const y=(e.clientY/window.innerHeight-.5)*20;
+  heroBottle.style.transform=`translate(${x}px,${y}px)`;
+},{passive:true});
+
+/* ============================================
+   SCROLL REVEAL
+   ============================================ */
+const revealObserver=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');revealObserver.unobserve(e.target)}});
+},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+function initReveals(){document.querySelectorAll('.reveal,.reveal-blur').forEach(el=>revealObserver.observe(el))}
+
+/* ============================================
+   COUNTER ANIMATION
+   ============================================ */
+const counterObserver=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target;const target=parseInt(el.dataset.target);
+      let current=0;const step=target/60;
+      const timer=setInterval(()=>{current+=step;if(current>=target){current=target;clearInterval(timer)}el.textContent=Math.floor(current)},25);
+      counterObserver.unobserve(el);
+    }
+  });
+},{threshold:0.5});
+function initCounters(){document.querySelectorAll('.counter').forEach(el=>counterObserver.observe(el))}
+
+/* ============================================
+   PRODUCTS — Render & Tab
+   ============================================ */
+let activeProduct=0;
+function renderProductTabs(){
+  const c=document.getElementById('productTabs');c.innerHTML='';
+  DB.products.forEach((p,i)=>{
+    const t=document.createElement('button');t.className=`product-tab${i===activeProduct?' active':''}`;t.textContent=p.name;
+    t.addEventListener('click',()=>{activeProduct=i;renderProductTabs();renderProductShowcase()});
+    c.appendChild(t);
+  });
+}
+function renderProductShowcase(){
+  const c=document.getElementById('productShowcase');const p=DB.products[activeProduct];
+  c.innerHTML=`
+    <div class="product-visual reveal revealed" onclick="openProductModal(${p.id})" style="background:linear-gradient(165deg,${p.colorLight},${p.color}15)">
+      <div class="product-visual-inner" style="background:linear-gradient(135deg,${p.color},${p.color}DD);box-shadow:0 30px 60px -15px ${p.color}40">
+        <div style="position:absolute;top:0;left:12px;width:3px;height:100%;background:rgba(255,255,255,.25);border-radius:2px"></div>
+        <div style="color:#fff;text-align:center;position:relative;z-index:1">
+          <div style="font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.9">Mama Kinclong</div>
+          <div style="font-size:10px;opacity:.7;margin-top:4px;letter-spacing:.03em">${p.name}</div>
+        </div>
+      </div>
+      <div class="product-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></div>
+    </div>
+    <div class="product-info reveal revealed">
+      <h2>${p.name}</h2>
+      <div class="product-tagline">${p.tagline}</div>
+      <div class="product-desc">${p.desc}</div>
+      <ul class="product-benefits">${p.benefits.map(b=>`<li>${b}</li>`).join('')}</ul>
+      <button class="btn-outline" onclick="openProductModal(${p.id})">Lihat Detail <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+    </div>`;
+}
+
+/* ============================================
+   PRODUCT MODAL
+   ============================================ */
+function openProductModal(id){
+  const p=DB.products.find(x=>x.id===id);if(!p)return;
+  const m=document.getElementById('modalProduct');
+  const imgSrc=DB.media.find(x=>x.productId===id)?.url||'';
+  m.innerHTML=`
+    <div class="modal-product-visual" style="background:linear-gradient(165deg,${p.colorLight},${p.color}15)">
+      ${imgSrc?`<img src="${imgSrc}" style="max-width:70%;max-height:70%;object-fit:contain;border-radius:12px">`:
+      `<div style="width:55%;height:65%;background:linear-gradient(135deg,${p.color},${p.color}DD);border-radius:12px;box-shadow:0 30px 60px -15px ${p.color}40;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative">
+        <div style="position:absolute;top:0;left:12px;width:3px;height:100%;background:rgba(255,255,255,.25);border-radius:2px"></div>
+        <div style="color:#fff;text-align:center;position:relative;z-index:1"><div style="font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.9">Mama Kinclong</div><div style="font-size:11px;opacity:.7;margin-top:4px">${p.name}</div></div>
+      </div>`}
+    </div>
+    <div class="modal-product-info">
+      <h2>${p.name}</h2>
+      <div class="modal-tagline">${p.tagline}</div>
+      <div class="modal-desc">${p.desc}</div>
+      <ul class="product-benefits">${p.benefits.map(b=>`<li>${b}</li>`).join('')}</ul>
+      <a href="https://wa.me/6208112745007?text=Halo,%20saya%20tertarik%20dengan%20${encodeURIComponent(p.name)}" target="_blank" class="btn-primary" style="margin-top:8px;width:fit-content">Tanya Lebih Lanjut</a>
+    </div>`;
+  document.getElementById('productModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeProductModal(){document.getElementById('productModal').classList.remove('open');document.body.style.overflow=''}
+document.getElementById('productModal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeProductModal()});
+
+/* ============================================
+   TESTIMONIALS — Render
+   ============================================ */
+function renderTestimonials(){
+  const g=document.getElementById('testiGrid');g.innerHTML='';
+  DB.testimonials.forEach((t,i)=>{
+    const stars=Array(t.rating).fill('<svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>').join('');
+    const colors=['#2563EB','#059669','#D97706','#7C3AED','#DC2626','#0891B2'];
+    const avatarBg=t.avatar?`background-image:url(${t.avatar})`:`background:linear-gradient(135deg,${colors[i%colors.length]}30,${colors[i%colors.length]}10)`;
+    g.innerHTML+=`<div class="testi-card reveal reveal-delay-${(i%4)+1}">
+      <div class="testi-stars">${stars}</div>
+      <div class="testi-text">"${t.text}"</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="${avatarBg}"></div>
+        <div><div class="testi-name">${t.name}</div><div class="testi-role">${t.role}</div></div>
+      </div>
+    </div>`;
+  });
+  initReveals();
+}
+
+/* ============================================
+   FAQ — Render & Accordion
+   ============================================ */
+function renderFAQ(){
+  const l=document.getElementById('faqList');l.innerHTML='';
+  DB.faqs.forEach((f,i)=>{
+    const item=document.createElement('div');item.className='faq-item reveal reveal-delay-'+(Math.min(i+1,4));
+    item.innerHTML=`<button class="faq-question"><span>${f.question}</span><span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></button><div class="faq-answer"><p>${f.answer}</p></div>`;
+    item.querySelector('.faq-question').addEventListener('click',()=>{
+      const wasOpen=item.classList.contains('open');
+      l.querySelectorAll('.faq-item').forEach(x=>x.classList.remove('open'));
+      if(!wasOpen)item.classList.add('open');
+    });
+    l.appendChild(item);
+  });
+  initReveals();
+}
+
+/* ============================================
+   NOTIFICATION POPUP
+   ============================================ */
+let notifIndex=0;
+function showNotification(){
+  const active=DB.notifications.filter(n=>n.active);
+  if(!active.length)return;
+  const n=active[notifIndex%active.length];notifIndex++;
+  document.getElementById('notifText').textContent=n.text;
+  document.getElementById('notifTime').textContent=n.time;
+  const popup=document.getElementById('notifPopup');
+  popup.classList.add('show');
+  setTimeout(()=>popup.classList.remove('show'),5000);
+}
+function startNotifications(){
+  setTimeout(showNotification,3000);
+  setInterval(showNotification,12000);
+}
+
+/* ============================================
+   ADMIN — Access
+   ============================================ */
+let logoClickCount=0;let logoClickTimer=null;
+document.getElementById('logoClick').addEventListener('click',()=>{
+  logoClickCount++;
+  clearTimeout(logoClickTimer);
+  logoClickTimer=setTimeout(()=>logoClickCount=0,2000);
+  if(logoClickCount>=5){
+    logoClickCount=0;
+    document.getElementById('passwordModal').classList.add('open');
+    document.getElementById('adminPasswordInput').value='';
+    document.getElementById('passwordError').textContent='';
+    setTimeout(()=>document.getElementById('adminPasswordInput').focus(),100);
+  }
+});
+document.getElementById('adminPasswordInput').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){
+    const v=e.target.value;
+    if(v===DB.adminPassword){
+      document.getElementById('passwordModal').classList.remove('open');
+      openAdmin();
+    }else{
+      document.getElementById('passwordError').textContent='Password salah. Coba lagi.';
+      e.target.value='';e.target.focus();
+    }
+  }
+});
+document.getElementById('passwordModal').addEventListener('click',e=>{if(e.target===e.currentTarget){e.currentTarget.classList.remove('open')}});
+
+function openAdmin(){
+  document.getElementById('adminOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+  renderAdminDashboard();
+  renderAdminProducts();
+  renderAdminTestimonials();
+  renderAdminFAQ();
+  renderAdminNotifications();
+  renderAdminLeads();
+  renderAdminContact();
+  renderAdminMedia();
+  renderAdminSettings();
+}
+function closeAdmin(){
+  document.getElementById('adminOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+/* Admin Tabs */
+document.getElementById('adminTabs').addEventListener('click',e=>{
+  const tab=e.target.closest('.admin-tab');if(!tab)return;
+  document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.admin-panel').forEach(p=>p.classList.remove('active'));
+  tab.classList.add('active');
+  document.getElementById('panel-'+tab.dataset.tab).classList.add('active');
+  if(tab.dataset.tab==='dashboard')renderAdminDashboard();
+});
+
+/* ============================================
+   ADMIN — Dashboard
+   ============================================ */
+function renderAdminDashboard(){
+  const p=document.getElementById('panel-dashboard');
+  p.innerHTML=`
+    <div class="admin-stats-grid">
+      <div class="admin-stat-card"><div class="label">Total Produk</div><div class="value">${DB.products.length}</div></div>
+      <div class="admin-stat-card"><div class="label">Total Testimoni</div><div class="value">${DB.testimonials.length}</div></div>
+      <div class="admin-stat-card"><div class="label">Total Leads</div><div class="value">${DB.leads.length}</div></div>
+      <div class="admin-stat-card"><div class="label">Notifikasi Aktif</div><div class="value">${DB.notifications.filter(n=>n.active).length}</div></div>
+    </div>
+    <div class="admin-chart-grid">
+      <div class="chart-card"><h3>Distribusi Leads</h3><canvas id="chartLeads"></canvas></div>
+      <div class="chart-card"><h3>Performa Bulanan</h3><canvas id="chartMonthly"></canvas></div>
+    </div>
+    <div class="chart-card" style="margin-bottom:32px"><h3>Tren Pelanggan</h3><canvas id="chartCustomers" style="max-height:200px"></canvas></div>`;
+  setTimeout(initCharts,100);
+}
+let chartInstances=[];
+function initCharts(){
+  chartInstances.forEach(c=>c.destroy());chartInstances=[];
+  const types={};DB.leads.forEach(l=>{types[l.type]=(types[l.type]||0)+1});
+  const c1=new Chart(document.getElementById('chartLeads'),{type:'doughnut',data:{labels:Object.keys(types),datasets:[{data:Object.values(types),backgroundColor:['#2563EB','#059669','#D97706','#7C3AED','#DC2626','#0891B2'],borderWidth:0}]},options:{responsive:true,plugins:{legend:{position:'bottom',labels:{padding:16,usePointStyle:true,pointStyleWidth:8,font:{size:12,family:'Inter'}}}}}});
+  chartInstances.push(c1);
+  const months=['Jan','Feb','Mar','Apr','Mei','Jun'];
+  const c2=new Chart(document.getElementById('chartMonthly'),{type:'bar',data:{labels:months,datasets:[{label:'Leads',data:[12,19,15,25,22,30],backgroundColor:'#2563EB',borderRadius:6,barPercentage:.5},{label:'Konversi',data:[5,8,7,12,10,15],backgroundColor:'#059669',borderRadius:6,barPercentage:.5}]},options:{responsive:true,scales:{x:{grid:{display:false}},y:{grid:{color:'#F1F5F9'},beginAtZero:true}},plugins:{legend:{position:'bottom',labels:{padding:16,usePointStyle:true,pointStyleWidth:8,font:{size:12,family:'Inter'}}}}}});
+  chartInstances.push(c2);
+  const c3=new Chart(document.getElementById('chartCustomers'),{type:'line',data:{labels:months,datasets:[{label:'Pelanggan Baru',data:[45,62,58,80,95,110],borderColor:'#2563EB',backgroundColor:'rgba(37,99,235,.08)',fill:true,tension:.4,pointRadius:4,pointBackgroundColor:'#2563EB'},{label:'Repeat Order',data:[30,42,48,65,78,92],borderColor:'#059669',backgroundColor:'rgba(5,150,105,.08)',fill:true,tension:.4,pointRadius:4,pointBackgroundColor:'#059669'}]},options:{responsive:true,scales:{x:{grid:{display:false}},y:{grid:{color:'#F1F5F9'},beginAtZero:true}},plugins:{legend:{position:'bottom',labels:{padding:16,usePointStyle:true,pointStyleWidth:8,font:{size:12,family:'Inter'}}}}}});
+  chartInstances.push(c3);
+}
+
+/* ============================================
+   ADMIN — Products CRUD
+   ============================================ */
+function renderAdminProducts(){
+  const p=document.getElementById('panel-products');
+  p.innerHTML=`<div class="admin-card"><div class="admin-card-header"><h3>Daftar Produk</h3><button class="btn-sm btn-accent" onclick="openProductForm()">+ Tambah Produk</button></div><div class="admin-card-body" style="overflow-x:auto"><table class="admin-table"><thead><tr><th>Produk</th><th>Tagline</th><th>Warna</th><th>Aksi</th></tr></thead><tbody>${DB.products.map(pr=>`<tr><td><strong>${pr.name}</strong></td><td style="color:var(--text-secondary)">${pr.tagline}</td><td><span style="display:inline-block;width:20px;height:20px;border-radius:6px;background:${pr.color};vertical-align:middle"></span></td><td><button class="btn-sm btn-ghost" onclick="openProductForm(${pr.id})" style="margin-right:6px">Edit</button><button class="btn-sm btn-danger-sm" onclick="deleteProduct(${pr.id})">Hapus</button></td></tr>`).join('')}</tbody></table></div></div>`;
+}
+function openProductForm(id){
+  const pr=id?DB.products.find(x=>x.id===id):{id:0,name:'',tagline:'',desc:'',benefits:['','','',''],color:'#2563EB',colorLight:'#EFF6FF'};
+  const m=document.getElementById('adminModalContent');
+  m.innerHTML=`<div class="admin-modal-header"><h3>${id?'Edit':'Tambah'} Produk</h3><button class="admin-close" onclick="closeAdminModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+  <div class="admin-form" id="productForm">
+    <div class="form-group full"><label>Nama Produk</label><input id="pf_name" value="${pr.name}"></div>
+    <div class="form-group full"><label>Tagline</label><input id="pf_tagline" value="${pr.tagline}"></div>
+    <div class="form-group full"><label>Deskripsi</label><textarea id="pf_desc">${pr.desc}</textarea></div>
+    <div class="form-group full"><label>Benefit (satu per baris)</label><textarea id="pf_benefits">${pr.benefits.join('\n')}</textarea></div>
+    <div class="form-group"><label>Warna Utama</label><input type="color" id="pf_color" value="${pr.color}" style="height:44px;padding:4px"></div>
+    <div class="form-group"><label>Warna Latar</label><input type="color" id="pf_colorLight" value="${pr.colorLight}" style="height:44px;padding:4px"></div>
+    <div class="form-group full" style="margin-top:8px"><button class="btn-sm btn-accent" style="padding:12px 32px;font-size:14px" onclick="saveProduct(${pr.id})">Simpan</button></div>
+  </div>`;
+  document.getElementById('adminModal').classList.add('open');
+}
+function saveProduct(id){
+  const name=document.getElementById('pf_name').value.trim();
+  const tagline=document.getElementById('pf_tagline').value.trim();
+  const desc=document.getElementById('pf_desc').value.trim();
+  const benefits=document.getElementById('pf_benefits').value.split('\n').filter(b=>b.trim());
+  const color=document.getElementById('pf_color').value;
+  const colorLight=document.getElementById('pf_colorLight').value;
+  if(!name){showToast('Nama produk wajib diisi','error');return}
+  if(id){
+    const pr=DB.products.find(x=>x.id===id);if(pr){Object.assign(pr,{name,tagline,desc,benefits,color,colorLight})}
+  }else{
+    DB.products.push({id:generateId(DB.products),name,tagline,desc,benefits,color,colorLight});
+  }
+  saveData(DB);closeAdminModal();renderAdminProducts();renderProductTabs();renderProductShowcase();showToast('Produk berhasil disimpan');
+}
+function deleteProduct(id){
+  DB.products=DB.products.filter(x=>x.id!==id);saveData(DB);renderAdminProducts();
+  if(activeProduct>=DB.products.length)activeProduct=0;
+  renderProductTabs();renderProductShowcase();showToast('Produk dihapus','info');
+}
+
+/* ============================================
+   ADMIN — Testimonials CRUD
+   ============================================ */
+function renderAdminTestimonials(){
+  const p=document.getElementById('panel-testimonials');
+  p.innerHTML=`<div class="admin-card"><div class="admin-card-header"><h3>Daftar Testimoni</h3><button class="btn-sm btn-accent" onclick="openTestiForm()">+ Tambah</button></div><div class="admin-card-body" style="overflow-x:auto"><table class="admin-table"><thead><tr><th>Nama</th><th>Bisnis</th><th>Rating</th><th>Aksi</th></tr></thead><tbody>${DB.testimonials.map(t=>`<tr><td><strong>${t.name}</strong></td><td style="color:var(--text-secondary)">${t.role}</td><td>${'★'.repeat(t.rating)}</td><td><button class="btn-sm btn-ghost" onclick="openTestiForm(${t.id})" style="margin-right:6px">Edit</button><button class="btn-sm btn-danger-sm" onclick="deleteTesti(${t.id})">Hapus</button></td></tr>`).join('')}</tbody></table></div></div>`;
+}
+function openTestiForm(id){
+  const t=id?DB.testimonials.find(x=>x.id===id):{id:0,name:'',role:'',text:'',rating:5,avatar:''};
+  const m=document.getElementById('adminModalContent');
+  m.innerHTML=`<div class="admin-modal-header"><h3>${id?'Edit':'Tambah'} Testimoni</h3><button class="admin-close" onclick="closeAdminModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+  <div class="admin-form">
+    <div class="form-group"><label>Nama</label><input id="tf_name" value="${t.name}"></div>
+    <div class="form-group"><label>Bisnis / Role</label><input id="tf_role" value="${t.role}"></div>
+    <div class="form-group full"><label>Testimoni</label><textarea id="tf_text" style="min-height:120px">${t.text}</textarea></div>
+    <div class="form-group"><label>Rating (1-5)</label><select id="tf_rating">${[1,2,3,4,5].map(r=>`<option value="${r}"${r===t.rating?' selected':''}>${'★'.repeat(r)}</option>`).join('')}</select></div>
+    <div class="form-group"><label>Avatar URL (opsional)</label><input id="tf_avatar" value="${t.avatar||''}"></div>
+    <div class="form-group full" style="margin-top:8px"><button class="btn-sm btn-accent" style="padding:12px 32px;font-size:14px" onclick="saveTesti(${t.id})">Simpan</button></div>
+  </div>`;
+  document.getElementById('adminModal').classList.add('open');
+}
+function saveTesti(id){
+  const name=document.getElementById('tf_name').value.trim();
+  const role=document.getElementById('tf_role').value.trim();
+  const text=document.getElementById('tf_text').value.trim();
+  const rating=parseInt(document.getElementById('tf_rating').value);
+  const avatar=document.getElementById('tf_avatar').value.trim();
+  if(!name||!text){showToast('Nama dan testimoni wajib diisi','error');return}
+  if(id){const t=DB.testimonials.find(x=>x.id===id);if(t)Object.assign(t,{name,role,text,rating,avatar})}
+  else{DB.testimonials.push({id:generateId(DB.testimonials),name,role,text,rating,avatar})}
+  saveData(DB);closeAdminModal();renderAdminTestimonials();renderTestimonials();showToast('Testimoni berhasil disimpan');
+}
+function deleteTesti(id){DB.testimonials=DB.testimonials.filter(x=>x.id!==id);saveData(DB);renderAdminTestimonials();renderTestimonials();showToast('Testimoni dihapus','info')}
+
+/* ============================================
+   ADMIN — FAQ CRUD
+   ============================================ */
+function renderAdminFAQ(){
+  const p=document.getElementById('panel-faq');
+  p.innerHTML=`<div class="admin-card"><div class="admin-card-header"><h3>Daftar FAQ</h3><button class="btn-sm btn-accent" onclick="openFAQForm()">+ Tambah</button></div><div class="admin-card-body">${DB.faqs.map(f=>`<div style="padding:16px 0;border-bottom:1px solid #F1F5F9;display:flex;align-items:flex-start;justify-content:space-between;gap:16px"><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:14px;margin-bottom:4px">${f.question}</div><div style="font-size:13px;color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${f.answer}</div></div><div style="flex-shrink:0"><button class="btn-sm btn-ghost" onclick="openFAQForm(${f.id})" style="margin-right:6px">Edit</button><button class="btn-sm btn-danger-sm" onclick="deleteFAQ(${f.id})">Hapus</button></div></div>`).join('')}</div></div>`;
+}
+function openFAQForm(id){
+  const f=id?DB.faqs.find(x=>x.id===id):{id:0,question:'',answer:''};
+  const m=document.getElementById('adminModalContent');
+  m.innerHTML=`<div class="admin-modal-header"><h3>${id?'Edit':'Tambah'} FAQ</h3><button class="admin-close" onclick="closeAdminModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+  <div class="admin-form">
+    <div class="form-group full"><label>Pertanyaan</label><input id="ff_q" value="${f.question}"></div>
+    <div class="form-group full"><label>Jawaban</label><textarea id="ff_a" style="min-height:120px">${f.answer}</textarea></div>
+    <div class="form-group full" style="margin-top:8px"><button class="btn-sm btn-accent" style="padding:12px 32px;font-size:14px" onclick="saveFAQ(${f.id})">Simpan</button></div>
+  </div>`;
+  document.getElementById('adminModal').classList.add('open');
+}
+function saveFAQ(id){
+  const question=document.getElementById('ff_q').value.trim();
+  const answer=document.getElementById('ff_a').value.trim();
+  if(!question||!answer){showToast('Pertanyaan dan jawaban wajib diisi','error');return}
+  if(id){const f=DB.faqs.find(x=>x.id===id);if(f)Object.assign(f,{question,answer})}
+  else{DB.faqs.push({id:generateId(DB.faqs),question,answer})}
+  saveData(DB);closeAdminModal();renderAdminFAQ();renderFAQ();showToast('FAQ berhasil disimpan');
+}
+function deleteFAQ(id){DB.faqs=DB.faqs.filter(x=>x.id!==id);saveData(DB);renderAdminFAQ();renderFAQ();showToast('FAQ dihapus','info')}
+
+/* ============================================
+   ADMIN — Notifications CRUD
+   ============================================ */
+function renderAdminNotifications(){
+  const p=document.getElementById('panel-notifications');
+  p.innerHTML=`<div class="admin-card"><div class="admin-card-header"><h3>Daftar Notifikasi</h3><button class="btn-sm btn-accent" onclick="openNotifForm()">+ Tambah</button></div><div class="admin-card-body" style="overflow-x:auto"><table class="admin-table"><thead><tr><th>Pesan</th><th>Waktu</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${DB.notifications.map(n=>`<tr><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${n.text}</td><td style="color:var(--text-secondary);white-space:nowrap">${n.time}</td><td><span style="display:inline-block;padding:4px 12px;border-radius:100px;font-size:12px;font-weight:600;background:${n.active?'rgba(5,150,105,.1)':'rgba(100,116,139,.1)'};color:${n.active?'#059669':'#64748B'}">${n.active?'Aktif':'Nonaktif'}</span></td><td><button class="btn-sm btn-ghost" onclick="toggleNotif(${n.id})" style="margin-right:6px">${n.active?'Nonaktifkan':'Aktifkan'}</button><button class="btn-sm btn-ghost" onclick="openNotifForm(${n.id})" style="margin-right:6px">Edit</button><button class="btn-sm btn-danger-sm" onclick="deleteNotif(${n.id})">Hapus</button></td></tr>`).join('')}</tbody></table></div></div>`;
+}
+function openNotifForm(id){
+  const n=id?DB.notifications.find(x=>x.id===id):{id:0,text:'',time:'Baru saja',active:true};
+  const m=document.getElementById('adminModalContent');
+  m.innerHTML=`<div class="admin-modal-header"><h3>${id?'Edit':'Tambah'} Notifikasi</h3><button class="admin-close" onclick="closeAdminModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+  <div class="admin-form">
+    <div class="form-group full"><label>Pesan Notifikasi</label><input id="nf_text" value="${n.text}"></div>
+    <div class="form-group"><label>Waktu Tampil</label><input id="nf_time" value="${n.time}"></div>
+    <div class="form-group"><label>Status</label><select id="nf_active"><option value="true"${n.active?' selected':''}>Aktif</option><option value="false"${!n.active?' selected':''}>Nonaktif</option></select></div>
+    <div class="form-group full" style="margin-top:8px"><button class="btn-sm btn-accent" style="padding:12px 32px;font-size:14px" onclick="saveNotif(${n.id})">Simpan</button></div>
+  </div>`;
+  document.getElementById('adminModal').classList.add('open');
+}
+function saveNotif(id){
+  const text=document.getElementById('nf_text').value.trim();
+  const time=document.getElementById('nf_time').value.trim();
+  const active=document.getElementById('nf_active').value==='true';
+  if(!text){showToast('Pesan wajib diisi','error');return}
+  if(id){const n=DB.notifications.find(x=>x.id===id);if(n)Object.assign(n,{text,time,active})}
+  else{DB.notifications.push({id:generateId(DB.notifications),text,time,active})}
+  saveData(DB);closeAdminModal();renderAdminNotifications();showToast('Notifikasi berhasil disimpan');
+}
+function toggleNotif(id){const n=DB.notifications.find(x=>x.id===id);if(n){n.active=!n.active;saveData(DB);renderAdminNotifications()}}
+function deleteNotif(id){DB.notifications=DB.notifications.filter(x=>x.id!==id);saveData(DB);renderAdminNotifications();showToast('Notifikasi dihapus','info')}
+
+/* ============================================
+   ADMIN — Leads
+   ============================================ */
+function renderAdminLeads(){
+  const p=document.getElementById('panel-leads');
+  p.innerHTML=`<div class="admin-card"><div class="admin-card-header"><h3>Daftar Leads</h3><button class="btn-sm btn-accent" onclick="openLeadForm()">+ Tambah</button></div><div class="admin-card-body" style="overflow-x:auto"><table class="admin-table"><thead><tr><th>Nama</th><th>Kontak</th><th>Tipe</th><th>Status</th><th>Tanggal</th><th>Aksi</th></tr></thead><tbody>${DB.leads.map(l=>`<tr><td><strong>${l.name}</strong></td><td style="color:var(--text-secondary)">${l.contact}</td><td>${l.type}</td><td><span style="display:inline-block;padding:4px 12px;border-radius:100px;font-size:12px;font-weight:600;background:${statusColor(l.status)}15;color:${statusColor(l.status)}">${l.status}</span></td><td style="color:var(--text-secondary)">${l.date}</td><td><button class="btn-sm btn-ghost" onclick="openLeadForm(${l.id})" style="margin-right:6px">Edit</button><button class="btn-sm btn-danger-sm" onclick="deleteLead(${l.id})">Hapus</button></td></tr>`).join('')}</tbody></table></div></div>`;
+}
+function openLeadForm(id){
+  const l=id?DB.leads.find(x=>x.id===id):{id:0,name:'',contact:'',type:'Laundry',status:'Baru',date:new Date().toISOString().split('T')[0]};
+  const m=document.getElementById('adminModalContent');
+  m.innerHTML=`<div class="admin-modal-header"><h3>${id?'Edit':'Tambah'} Lead</h3><button class="admin-close" onclick="closeAdminModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+  <div class="admin-form">
+    <div class="form-group"><label>Nama</label><input id="lf_name" value="${l.name}"></div>
+    <div class="form-group"><label>Kontak</label><input id="lf_contact" value="${l.contact}"></div>
+    <div class="form-group"><label>Tipe Bisnis</label><select id="lf_type">${['Laundry','Hotel','Rumah Sakit','Kantor','Restoran','Supermarket','Cuci Mobil','Rumah Tangga'].map(t=>`<option${t===l.type?' selected':''}>${t}</option>`).join('')}</select></div>
+    <div class="form-group"><label>Status</label><select id="lf_status">${['Baru','Follow Up','Negosiasi','Closing','Lost'].map(s=>`<option${s===l.status?' selected':''}>${s}</option>`).join('')}</select></div>
+    <div class="form-group"><label>Tanggal</label><input type="date" id="lf_date" value="${l.date}"></div>
+    <div class="form-group full" style="margin-top:8px"><button class="btn-sm btn-accent" style="padding:12px 32px;font-size:14px" onclick="saveLead(${l.id})">Simpan</button></div>
+  </div>`;
+  document.getElementById('adminModal').classList.add('open');
+}
+function saveLead(id){
+  const name=document.getElementById('lf_name').value.trim();
+  const contact=document.getElementById('lf_contact').value.trim();
+  const type=document.getElementById('lf_type').value;
+  const status=document.getElementById('lf_status').value;
+  const date=document.getElementById('lf_date').value;
+  if(!name){showToast('Nama wajib diisi','error');return}
+  if(id){const l=DB.leads.find(x=>x.id===id);if(l)Object.assign(l,{name,contact,type,status,date})}
+  else{DB.leads.push({id:generateId(DB.leads),name,contact,type,status,date})}
+  saveData(DB);closeAdminModal();renderAdminLeads();showToast('Lead berhasil disimpan');
+}
+function deleteLead(id){DB.leads=DB.leads.filter(x=>x.id!==id);saveData(DB);renderAdminLeads();showToast('Lead dihapus','info')}
+
+/* ============================================
+   ADMIN — Contact Info
+   ============================================ */
+function renderAdminContact(){
+  const ci=DB.contactInfo;
+  const p=document.getElementById('panel-contact');
+  p.innerHTML=`<div class="admin-card"><div class="admin-card-header"><h3>Informasi Kontak</h3></div><div class="admin-card-body"><div class="admin-form">
+    <div class="form-group full"><label>WhatsApp</label><input id="ci_phone" value="${ci.phone}"></div>
+    <div class="form-group full"><label>Email</label><input id="ci_email" value="${ci.email}"></div>
+    <div class="form-group full"><label>Alamat</label><textarea id="ci_address">${ci.address}</textarea></div>
+    <div class="form-group full" style="margin-top:8px"><button class="btn-sm btn-accent" style="padding:12px 32px;font-size:14px" onclick="saveContact()">Simpan</button></div>
+  </div></div></div>`;
+}
+function saveContact(){
+  DB.contactInfo.phone=document.getElementById('ci_phone').value.trim();
+  DB.contactInfo.email=document.getElementById('ci_email').value.trim();
+  DB.contactInfo.address=document.getElementById('ci_address').value.trim();
+  saveData(DB);showToast('Kontak berhasil disimpan');
+}
+
+/* ============================================
+   ADMIN — Media Manager
+   ============================================ */
+function renderAdminMedia(){
+  const p=document.getElementById('panel-media');
+  p.innerHTML=`<div class="admin-card" style="margin-bottom:24px"><div class="admin-card-header"><h3>Upload Media</h3></div><div class="admin-card-body">
+    <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <p>Klik atau drag & drop gambar di sini</p>
+      <p style="font-size:12px;color:var(--text-tertiary);margin-top:4px">JPG, PNG, WebP — Maks 2MB</p>
+    </div>
+    <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="handleFileUpload(event)">
+  </div></div>
+  <div class="admin-card"><div class="admin-card-header"><h3>Media Library (${DB.media.length})</h3></div><div class="admin-card-body">
+    ${DB.media.length?`<div class="media-grid">${DB.media.map(m=>`<div class="media-item"><img src="${m.url}" alt="${m.name}"><button class="media-delete" onclick="deleteMedia(${m.id})">&times;</button></div>`).join('')}</div>`:`<p style="text-align:center;color:var(--text-tertiary);padding:40px 0">Belum ada media yang diupload</p>`}
+  </div></div>`;
+  // Drag and drop
+  const zone=document.getElementById('uploadZone');
+  zone.addEventListener('dragover',e=>{e.preventDefault();zone.style.borderColor='var(--accent)';zone.style.background='rgba(37,99,235,.04)'});
+  zone.addEventListener('dragleave',()=>{zone.style.borderColor='';zone.style.background=''});
+  zone.addEventListener('drop',e=>{e.preventDefault();zone.style.borderColor='';zone.style.background='';if(e.dataTransfer.files.length)processFile(e.dataTransfer.files[0])});
+}
+function handleFileUpload(e){if(e.target.files.length)processFile(e.target.files[0])}
+function processFile(file){
+  if(!file.type.startsWith('image/')){showToast('Hanya file gambar yang diperbolehkan','error');return}
+  if(file.size>2*1024*1024){showToast('Ukuran file maksimal 2MB','error');return}
+  const reader=new FileReader();
+  reader.onload=function(e){
+    const id=generateId(DB.media);
+    DB.media.push({id,name:file.name,url:e.target.result,productId:null,date:new Date().toISOString()});
+    saveData(DB);renderAdminMedia();showToast('Media berhasil diupload');
+  };
+  reader.readAsDataURL(file);
+}
+function deleteMedia(id){DB.media=DB.media.filter(x=>x.id!==id);saveData(DB);renderAdminMedia();showToast('Media dihapus','info')}
+
+/* ============================================
+   ADMIN — Settings
+   ============================================ */
+function renderAdminSettings(){
+  const p=document.getElementById('panel-settings');
+  p.innerHTML=`<div class="admin-card" style="margin-bottom:24px"><div class="admin-card-header"><h3>Ganti Password Admin</h3></div><div class="admin-card-body"><div class="admin-form">
+    <div class="form-group"><label>Password Baru</label><input type="password" id="new_pass" placeholder="Minimal 6 karakter" style="letter-spacing:4px;text-align:center"></div>
+    <div class="form-group"><label>Konfirmasi Password</label><input type="password" id="confirm_pass" placeholder="Ulangi password" style="letter-spacing:4px;text-align:center"></div>
+    <div class="form-group full" style="margin-top:8px"><button class="btn-sm btn-accent" style="padding:12px 32px;font-size:14px" onclick="changePassword()">Ganti Password</button></div>
+  </div></div></div>
+  <div class="admin-card"><div class="admin-card-header"><h3>Reset Data</h3></div><div class="admin-card-body"><p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px">Mengembalikan semua data ke pengaturan awal. Tindakan ini tidak dapat dibatalkan.</p><button class="btn-sm btn-danger-sm" style="padding:12px 24px" onclick="resetAllData()">Reset Semua Data</button></div></div>`;
+}
+function changePassword(){
+  const np=document.getElementById('new_pass').value;
+  const cp=document.getElementById('confirm_pass').value;
+  if(np.length<6){showToast('Password minimal 6 karakter','error');return}
+  if(np!==cp){showToast('Password tidak cocok','error');return}
+  DB.adminPassword=np;saveData(DB);showToast('Password berhasil diubah');
+  document.getElementById('new_pass').value='';document.getElementById('confirm_pass').value='';
+}
+function resetAllData(){
+  if(!confirm('Yakin ingin mereset semua data ke pengaturan awal?'))return;
+  DB=JSON.parse(JSON.stringify(DEFAULT_DATA));saveData(DB);
+  renderAdminDashboard();renderAdminProducts();renderAdminTestimonials();renderAdminFAQ();renderAdminNotifications();renderAdminLeads();renderAdminContact();renderAdminMedia();renderAdminSettings();
+  renderProductTabs();renderProductShowcase();renderTestimonials();renderFAQ();
+  showToast('Data berhasil direset','info');
+}
+
+/* ============================================
+   ADMIN — Modal Close
+   ============================================ */
+function closeAdminModal(){document.getElementById('adminModal').classList.remove('open')}
+document.getElementById('adminModal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeAdminModal()});
+
+/* ============================================
+   INIT
+   ============================================ */
+function init(){
+  renderProductTabs();
+  renderProductShowcase();
+  renderTestimonials();
+  renderFAQ();
+  initReveals();
+  initCounters();
+  startNotifications();
+}
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
